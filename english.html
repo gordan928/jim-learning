@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jim 英文單字・文法</title><style>
+<title>Jim 英文・文法・聽力</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0f172a;color:#e2e8f0}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 44px}
 a.home{display:inline-flex;align-items:center;min-height:44px;color:#2dd4bf;text-decoration:none;font-weight:700;margin-right:14px}
@@ -33,12 +33,13 @@ footer{color:#64748b;font-size:13px;margin-top:18px;text-align:center;line-heigh
 <a class="home" href="https://jim-learning.netlify.app">🏠 回學習首頁</a>
 <a class="home" href="grade9.html">📚 九年級學習</a>
 <a class="home" href="cap-review.html">🎯 會考複習</a>
-<h1>🔤 英文單字・文法</h1>
-<div class="sub">會考 2000 單字＋文法總複習。先背基本 1200 字，再補其他常用 800 字；文法依主題練，錯題會記下來。</div>
+<h1>🔤 英文・文法・聽力</h1>
+<div class="sub">會考 2000 單字＋文法總複習＋英聽練習。先背基本 1200 字，再補其他常用 800 字；文法依主題練，錯題會記下來；聽力每天一集。</div>
 <div class="note" id="srcNote">字表來源：教育部《十二年國民基本教育課程綱要 語文領域－英語文》附錄五「參考字彙表（2,000 字）」，基本 1,200 字＋其他常用 800 字。實際條數載入後顯示；中文釋義為學習用整理。進度只存在這台裝置。</div>
 <div class="tabs">
 <button id="tabVocab" class="active" onclick="showTab('vocab')">📖 單字</button>
 <button id="tabGrammar" onclick="showTab('grammar')">✏️ 文法總複習</button>
+<button id="tabListening" onclick="showTab('listening')">🎧 聽力</button>
 </div>
 <div id="view"></div>
 <footer>Jim 英文區 · 會考 2027 年 5 月 15–16 日</footer>
@@ -56,12 +57,12 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function speak(t){const u=new SpeechSynthesisUtterance(t.replace(/\([^)]*\)/g,''));u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function baseWord(w){return w.replace(/\s*\([^)]*\)/g,'').split('/')[0].trim()}
-function showTab(t){tab=t;stopTimer();quiz=null;$('#tabVocab').classList.toggle('active',t==='vocab');$('#tabGrammar').classList.toggle('active',t==='grammar');render()}
+function showTab(t){tab=t;stopTimer();quiz=null;$('#tabVocab').classList.toggle('active',t==='vocab');$('#tabGrammar').classList.toggle('active',t==='grammar');$('#tabListening').classList.toggle('active',t==='listening');history.replaceState(null,'','#'+t);render()}
 function pool(){return W.filter(x=>(!level||x.lv===level)&&(!letter||baseWord(x.w)[0].toUpperCase()===letter)&&(!query||x.w.toLowerCase().includes(query)||x.zh.includes(query)))}
 function wrongWords(){return store.get('jim_eng_wrong',[])}
 function addWrong(w){const a=wrongWords();if(!a.includes(w)){a.push(w);store.set('jim_eng_wrong',a)}}
 function removeWrong(w){store.set('jim_eng_wrong',wrongWords().filter(x=>x!==w))}
-function render(){if(tab==='vocab')vocabView();else grammarView()}
+function render(){if(tab==='vocab')vocabView();else if(tab==='grammar')grammarView();else listeningView()}
 function vocabView(){
  const basic=W.filter(x=>x.lv===1).length,other=W.length-basic,p=pool(),per=60,pages=Math.max(1,Math.ceil(p.length/per));page=Math.min(page,pages-1);
  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
@@ -172,6 +173,21 @@ function startGrammar(i){
  const t=G[i];quiz={kind:'grammar',topicName:t.name,done:false,ans:{},qs:shuffle(t.qs).slice(0,20).map(q=>{const opts=shuffle(q.opts);return{t:'choice',q:q.q,opts,a:q.opts[q.a],exp:q.exp}})};
  quizView();startTimer(quiz.qs.length*60,()=>finishQuiz());
 }
-render();
+const LISTENING_EPS=[[1, "QNDPLRmED80", "國中英聽練習第1集 ：奶奶愛坐雲霄飛車？！遊樂園大冒險，8題會考英聽趕快來挑戰！"], [2, "oxxPZpj_aXY", "國中英聽練習第2集 ：到動物園校外教學？你能用英文聽清楚公車幾點出發，同學們幾點集合嗎？"], [3, "eBpnjToAHgw", "國中英聽練習第3集 ：早餐店的忙碌早晨！你能用英文點早餐嗎？"], [4, "MMzsPoPYPZA", "國中英聽練習第4集：運動會大挑戰！Jack還能上場賽跑嗎？（8題會考精選題型趕快來挑戰！）"], [5, "mppjNbJkQYY", "國中英聽練習第5集：今天坐火車去爺爺家？火車幾點開？8題會考英聽題即刻練習！"], [6, "Z9GeyRb-L4A", "國中英聽練習第6集：一起陪媽媽逛超市！這顆蘋果多少錢？為什麼不買冰淇淋？8題會考練習題，一起來挑戰"], [7, "Eabzzw57rHQ", "國中英聽練習第7集：今天是Ben的生日！好朋友Tom為什麼沒來？（8題會考題，一起跟著影片作答！每題都有詳解）"], [8, "sJHpfpkXNYE", "國中英聽練習第8集：週末一起去看電影！請問電影幾點開始？（英檢初級言談理解）"], [9, "l4e7P9m5cpw", "國中英聽練習第9集：放學去圖書館！圖書館情境句型練習，8題會考題型馬上講解"], [10, "KKaqczE7xRY", "國中英聽練習第10集：Amy去看醫生了！最近天氣轉涼注意保暖，請問fever是什麼意思？8題會考題型逐題講解"], [11, "b4pAz-ap10M", "國中英聽練習第11集：全家去露營！露營時會用到哪些單字呢？會考英聽言談理解練習"], [12, "D4dF3oJGKNs", "國中英聽練習第12集：Mia逛街買衣服！hat、hot、hit三組同音字你聽得出來嗎？精選會考題解"], [13, "F6Jn1jjLvtI", "國中英聽練習第13集：和爸爸一起做晚餐！家庭情境題型練習"], [14, "715XU1qAEuc", "國中英聽練習第14集：Ken家週末大掃除！8題會考題型趕快來練習！（記得要好好感謝打掃家裡的家人哦！）"], [15, "KdgoTu7wwdY", "國中英聽練習第15集：跟著Sam叔叔去爬山！爬山情境題，想學登山單字都在這課！"], [16, "K-0mrlrkDzw", "國中英聽練習第16集：和媽媽去餐廳吃晚餐！餐廳常見單字與題型，趕快來練習"], [17, "muA6NfuqvHQ", "國中英聽練習第17集：下雨天搭公車上學！言談理解和單字題一次練習"], [18, "muGYKtbWjuQ", "國中英聽練習第18集：一起去畢業旅行！國中會考10題挑戰！"], [19, "Y-OAf2wRTf8", "國中英聽練習第19集：去郵局寄包裹！一起練會考英聽的基本問答和言談理解吧"], [20, "OOP6hEOaABg", "國中英聽練習第20集：地震演習！請認真聽演習間的英文對話吧"], [21, "u_37MqKaJMY", "國中英聽練習第21集：社區跳蚤市場擺攤 快來挑戰有點燒腦的英文言談理解"], [22, "eNZcsL6V5GU", "國中英聽練習第22集：接待外國交換學生！我只是個國中生，我該怎麼跟外國人交流呢？"], [23, "kWLt4cFGZmI", "國中英聽練習第23集：上台！英語演講比賽！演講時會用到哪些句子呢？"], [24, "MT34XVRBSfU", "國中英聽練習第24集：手機掉在公車上！？快幫幫Sophie找回手機吧！"], [25, "-PWDmAO276s", "國中英聽練習第25集：學校合唱比賽！言談理解與情境題練習"], [26, "RuW4w4cE9c8", "國中英聽練習第26集：Volunteering at a Nursing Home，一起去養老院當志工！"], [27, "1pEYVNk35nA", "國中英聽練習第27集：Watching Falling Stars，與你一起看流星雨"], [28, "j0q3m_B8Ais", "國中英聽練習第28集：Signing Up for Winter Camp，一起報名冬令營！"], [29, "qs2M4gL8DE8", "國中英聽練習第29集：A Class Trip to a Baseball Game 全班去看棒球比賽！"]];
+function listeningDone(){return store.get('jim_eng_listening_done',[])}
+function toggleListeningDone(n){const a=listeningDone();store.set('jim_eng_listening_done',a.includes(n)?a.filter(x=>x!==n):[...a,n]);render()}
+function listeningView(){
+ const done=listeningDone();
+ const years=[115,114,113,112,111,110];
+ $('#view').innerHTML=`<section class="panel"><h2>🎧 國中英聽練習（好題聯播網 · 共 ${LISTENING_EPS.length} 集）</h2>
+ <div class="sub">每天一集，先按暫停自己想，再聽講解。已完成 ${done.length}／${LISTENING_EPS.length} 集，標記只存在這台裝置。</div>
+ <div style="margin-top:14px">${LISTENING_EPS.map(e=>`<div class="row"><div><b>第 ${e[0]} 集</b>${done.includes(e[0])?'<span class="badge">✅ 已聽完</span>':''}<div class="sub">${esc(e[2])}</div></div><div class="flex"><a class="act" href="https://youtu.be/${e[1]}" target="_blank" rel="noopener">▶️ 看影片</a><button class="act ghost" onclick="toggleListeningDone(${e[0]})">${done.includes(e[0])?'取消完成':'標記完成'}</button></div></div>`).join('')}</div></section>
+ <section class="panel"><h2>🎯 會考歷屆聽力（110–115 年）</h2>
+ <div class="sub">每屆聽力 21 題、25 分鐘，官方逐題音檔可重播。點年份進整卷頁，選聽力段作答；也可以到依冊練習勾「綜合」跨年一起練。</div>
+ <div class="grid" style="margin-top:14px">${years.map(y=>`<div class="card"><b>${y} 年會考英文</b><small>聽力 21 題 · 25 分鐘</small><a class="act" href="cap-${y}-english.html">練聽力</a></div>`).join('')}
+ <div class="card"><b>跨年依冊聽力</b><small>110–115 年彙整，勾「綜合」</small><a class="act" href="cap-book-english.html">跨年一起練</a></div></div></section>`;
+}
+
+(function(){const q=new URLSearchParams(location.search).get('tab');const h=location.hash.replace('#','');const t=['vocab','grammar','listening'].includes(q)?q:(['vocab','grammar','listening'].includes(h)?h:'vocab');showTab(t)})();
 </script>
 </body></html>
