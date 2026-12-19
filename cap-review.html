@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jim 會考複習</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0f172a;color:#e2e8f0}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 44px}
+.preview{display:inline-block;background:#f59e0b;color:#111827;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+a.home{display:inline-flex;align-items:center;min-height:44px;color:#2dd4bf;text-decoration:none;font-weight:700;margin-bottom:8px}
+h1{margin:0 0 6px;font-size:30px}.sub{color:#94a3b8;line-height:1.7;font-size:15px}
+.note{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7;margin:16px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button{cursor:pointer;border:1px solid #334155;background:#1e293b;color:#e2e8f0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;min-height:44px}
+.tabs button.active{background:#2dd4bf;color:#042f2e;border-color:#2dd4bf}
+section.subject{background:#111c33;border:1px solid #263650;border-radius:20px;padding:18px;margin-bottom:16px}
+section.subject h2{margin:0 0 4px;font-size:22px}
+.range{color:#fbbf24;font-size:14px;line-height:1.7;margin-bottom:12px}
+h3.chapter{margin:18px 0 8px;font-size:17px;color:#7dd3fc}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px 14px;margin-bottom:8px;flex-wrap:wrap}
+.row .name{font-size:16px;line-height:1.55}
+.row .name small{display:block;color:#94a3b8;font-size:13px}
+.badge{display:inline-block;background:#7c2d12;color:#fed7aa;border:1px solid #ea580c;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.badge.maybe{background:#334155;color:#cbd5e1;border-color:#64748b}
+.btns{display:flex;gap:8px}
+button.act{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:700;background:#334155;color:#e2e8f0;min-height:44px}
+button.act.video{background:#155e75;color:#cffafe}
+#toast{display:none;position:sticky;bottom:14px;background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:14px}
+.card b{font-size:17px}.card small{display:block;color:#94a3b8;margin:5px 0 12px;line-height:1.6}
+footer{color:#64748b;font-size:13px;margin-top:20px;text-align:center;line-height:1.7}
+@media(max-width:640px){h1{font-size:26px}.row{align-items:flex-start}.btns{width:100%}.btns button{flex:1}}
+</style></head><body>
+<div class="wrap">
+<span class="preview"></span><br>
+<a class="home" href="https://jim-learning.netlify.app/">← 回學習首頁</a>
+<h1>會考複習</h1>
+<div class="sub">會考 2027 年 5 月 15–16 日。1–6 冊總複習＋歷屆整卷限時＋弱點與錯題補強。</div>
+<div class="note">歷屆整卷已接上 115 年五科（官方試題與答案），並可依冊練習：115 年會考題已逐題標冊別，點下方冊別卡直接預選該冊；還沒教完的冊別先不要選。成績上傳目的地確認前不接上傳。</div>
+<section class="subject"><h2>國文 · 翰林版</h2><div class="range">115 年會考題依冊練習，點冊別卡預選該冊；也可進去後多選幾冊或用 1–4 冊／1–5 冊預設。</div><div class="grid"><div class="card"><b>第1冊</b><small>115 年會考國文題，預選第1冊</small><a class="act" href="cap-115-chinese.html?mode=book&book=1">依冊練習</a></div><div class="card"><b>第2冊</b><small>115 年會考國文題，預選第2冊</small><a class="act" href="cap-115-chinese.html?mode=book&book=2">依冊練習</a></div><div class="card"><b>第3冊</b><small>115 年會考國文題，預選第3冊</small><a class="act" href="cap-115-chinese.html?mode=book&book=3">依冊練習</a></div><div class="card"><b>第4冊</b><small>115 年會考國文題，預選第4冊</small><a class="act" href="cap-115-chinese.html?mode=book&book=4">依冊練習</a></div><div class="card"><b>第5冊</b><small>115 年會考國文題，預選第5冊</small><a class="act" href="cap-115-chinese.html?mode=book&book=5">依冊練習</a></div><div class="card"><b>第6冊</b><small>115 年會考國文題，預選第6冊</small><a class="act" href="cap-115-chinese.html?mode=book&book=6">依冊練習</a></div></div></section><section class="subject"><h2>英文 · 康軒版</h2><div class="range">115 年會考題依冊練習，點冊別卡預選該冊；也可進去後多選幾冊或用 1–4 冊／1–5 冊預設。</div><div class="grid"><div class="card"><b>第1冊</b><small>115 年會考英文題，預選第1冊</small><a class="act" href="cap-115-english.html?mode=book&book=1">依冊練習</a></div><div class="card"><b>第2冊</b><small>115 年會考英文題，預選第2冊</small><a class="act" href="cap-115-english.html?mode=book&book=2">依冊練習</a></div><div class="card"><b>第3冊</b><small>115 年會考英文題，預選第3冊</small><a class="act" href="cap-115-english.html?mode=book&book=3">依冊練習</a></div><div class="card"><b>第4冊</b><small>115 年會考英文題，預選第4冊</small><a class="act" href="cap-115-english.html?mode=book&book=4">依冊練習</a></div><div class="card"><b>第5冊</b><small>115 年會考英文題，預選第5冊</small><a class="act" href="cap-115-english.html?mode=book&book=5">依冊練習</a></div><div class="card"><b>第6冊</b><small>115 年會考英文題，預選第6冊</small><a class="act" href="cap-115-english.html?mode=book&book=6">依冊練習</a></div></div></section><section class="subject"><h2>數學 · 康軒版</h2><div class="range">115 年會考題依冊練習，點冊別卡預選該冊；也可進去後多選幾冊或用 1–4 冊／1–5 冊預設。</div><div class="grid"><div class="card"><b>第1冊</b><small>115 年會考數學題，預選第1冊</small><a class="act" href="cap-115-math.html?mode=book&book=1">依冊練習</a></div><div class="card"><b>第2冊</b><small>115 年會考數學題，預選第2冊</small><a class="act" href="cap-115-math.html?mode=book&book=2">依冊練習</a></div><div class="card"><b>第3冊</b><small>115 年會考數學題，預選第3冊</small><a class="act" href="cap-115-math.html?mode=book&book=3">依冊練習</a></div><div class="card"><b>第4冊</b><small>115 年會考數學題，預選第4冊</small><a class="act" href="cap-115-math.html?mode=book&book=4">依冊練習</a></div><div class="card"><b>第5冊</b><small>115 年會考數學題，預選第5冊</small><a class="act" href="cap-115-math.html?mode=book&book=5">依冊練習</a></div><div class="card"><b>第6冊</b><small>115 年會考數學題，預選第6冊</small><a class="act" href="cap-115-math.html?mode=book&book=6">依冊練習</a></div></div></section><section class="subject"><h2>自然 · 康軒版</h2><div class="range">115 年會考題依冊練習，點冊別卡預選該冊；也可進去後多選幾冊或用 1–4 冊／1–5 冊預設。</div><div class="grid"><div class="card"><b>第1冊</b><small>115 年會考自然題，預選第1冊</small><a class="act" href="cap-115-science.html?mode=book&book=1">依冊練習</a></div><div class="card"><b>第2冊</b><small>115 年會考自然題，預選第2冊</small><a class="act" href="cap-115-science.html?mode=book&book=2">依冊練習</a></div><div class="card"><b>第3冊</b><small>115 年會考自然題，預選第3冊</small><a class="act" href="cap-115-science.html?mode=book&book=3">依冊練習</a></div><div class="card"><b>第4冊</b><small>115 年會考自然題，預選第4冊</small><a class="act" href="cap-115-science.html?mode=book&book=4">依冊練習</a></div><div class="card"><b>第5冊</b><small>115 年會考自然題，預選第5冊</small><a class="act" href="cap-115-science.html?mode=book&book=5">依冊練習</a></div><div class="card"><b>第6冊</b><small>115 年會考自然題，預選第6冊</small><a class="act" href="cap-115-science.html?mode=book&book=6">依冊練習</a></div></div></section><section class="subject"><h2>社會 · 康軒版（地理／歷史／公民）</h2><div class="range">115 年會考題依冊練習，點冊別卡預選該冊；也可進去後多選幾冊或用 1–4 冊／1–5 冊預設。</div><div class="grid"><div class="card"><b>第1冊</b><small>115 年會考社會題，預選第1冊</small><a class="act" href="cap-115-social.html?mode=book&book=1">依冊練習</a></div><div class="card"><b>第2冊</b><small>115 年會考社會題，預選第2冊</small><a class="act" href="cap-115-social.html?mode=book&book=2">依冊練習</a></div><div class="card"><b>第3冊</b><small>115 年會考社會題，預選第3冊</small><a class="act" href="cap-115-social.html?mode=book&book=3">依冊練習</a></div><div class="card"><b>第4冊</b><small>115 年會考社會題，預選第4冊</small><a class="act" href="cap-115-social.html?mode=book&book=4">依冊練習</a></div><div class="card"><b>第5冊</b><small>115 年會考社會題，預選第5冊</small><a class="act" href="cap-115-social.html?mode=book&book=5">依冊練習</a></div><div class="card"><b>第6冊</b><small>115 年會考社會題，預選第6冊</small><a class="act" href="cap-115-social.html?mode=book&book=6">依冊練習</a></div></div></section>
+<section class="subject"><h2>歷屆會考整卷</h2><div class="range">115 年五科整卷已可作答，照各科正式時間限時；114～110 年逐年補上。</div>
+<a href="cap-papers.html" style="display:inline-flex;align-items:center;min-height:48px;background:#2dd4bf;color:#042f2e;font-weight:800;border-radius:999px;padding:10px 20px;text-decoration:none">進入歷屆整卷（115 年五科）</a></section>
+<section class="subject"><h2>錯題強化</h2><div class="range">錯 1 題出 3 題類似題：基本題 → 換情境 → 遷移題；隔天用新題再驗證，連續答對才算補起來。</div>
+<button class="act" onclick="toast('錯題強化')">看待補強 · 建置中</button></section>
+<section class="subject"><h2>模考追蹤</h2><div class="range">尚無模考成績紀錄。之後記錄五科等級與每次變化，看哪一科最需要補。</div>
+<button class="act" onclick="toast('模考追蹤')">看成績 · 建置中</button></section>
+<div id="toast" role="status"></div>
+<footer>Jim 國中學習 · 成績與進度跟 Annie 分開存</footer>
+</div>
+<script>
+function toast(what){
+  var t=document.getElementById('toast');
+  t.textContent='建置中：「'+what+'」還沒接上，架構先確認，之後逐科補真內容。';
+  t.style.display='block';
+}
+</script></body></html>
