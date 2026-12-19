@@ -158,19 +158,19 @@ function finishQuiz(){
 function grammarView(){
  const weak=store.get('jim_eng_weak',{});const hist=store.get('jim_eng_history',[]).filter(h=>h.kind==='grammar').slice(0,3);
  $('#view').innerHTML=`<section class="panel"><h2>文法總複習（${G.length} 主題 · ${G.reduce((s,t)=>s+t.qs.length,0)} 題）</h2>
- <div class="sub">每主題先看規則與例句，再做 10 題限時練習。${hist.length?'最近：'+hist.map(h=>esc(h.topic)+' '+h.correct+'/'+h.total).join('、'):''}</div>
+ <div class="sub">每主題先看規則與例句，再隨機抽 20 題限時練習（含好題聯播網第1-4冊文法200題，依主題分類；關係代名詞、被動等第5-6冊主題為原創補充）。${hist.length?'最近：'+hist.map(h=>esc(h.topic)+' '+h.correct+'/'+h.total).join('、'):''}</div>
  <div class="grid" style="margin-top:14px">${G.map((t,i)=>`<div class="card"><b>${esc(t.name)}</b><small>${t.qs.length} 題${weak[t.name]?' · 累計錯 '+weak[t.name]+' 題':''}</small><button class="act" onclick="topicView(${i})">看規則＋練習</button></div>`).join('')}</div></section>`;
 }
 function topicView(i){
  const t=G[i];
  $('#view').innerHTML=`<section class="panel"><h2>${esc(t.name)}</h2><div class="exp">${esc(t.rule)}</div>
  <h3>例句</h3>${t.examples.map(e=>`<div class="row"><div>${esc(e)}</div></div>`).join('')}
- <div class="flex"><button class="act" onclick="startGrammar(${i})">開始練習 ${t.qs.length} 題／10 分鐘</button><button class="act ghost" onclick="render()">回文法主題</button></div></section>`;
+ <div class="flex"><button class="act" onclick="startGrammar(${i})">開始練習（隨機 ${Math.min(20,t.qs.length)} 題）</button><button class="act ghost" onclick="render()">回文法主題</button></div></section>`;
  window.scrollTo(0,0);
 }
 function startGrammar(i){
- const t=G[i];quiz={kind:'grammar',topicName:t.name,done:false,ans:{},qs:shuffle(t.qs).map(q=>{const opts=shuffle(q.opts);return{t:'choice',q:q.q,opts,a:q.opts[q.a],exp:q.exp}})};
- quizView();startTimer(10*60,()=>finishQuiz());
+ const t=G[i];quiz={kind:'grammar',topicName:t.name,done:false,ans:{},qs:shuffle(t.qs).slice(0,20).map(q=>{const opts=shuffle(q.opts);return{t:'choice',q:q.q,opts,a:q.opts[q.a],exp:q.exp}})};
+ quizView();startTimer(quiz.qs.length*60,()=>finishQuiz());
 }
 render();
 </script>
