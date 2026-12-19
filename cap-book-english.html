@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>110–115 年會考英文依冊練習 · Jim</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.preview{display:inline-block;background:#f59e0b;color:#111827;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:#2dd4bf;text-decoration:none;font-weight:700;margin-right:16px}
+h1{margin:4px 0 6px;font-size:29px}.sub{color:#94a3b8;font-size:15px}
+.panel{background:#111c33;border:1px solid #263650;border-radius:20px;padding:18px;margin:16px 0}
+button.act{cursor:pointer;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-size:16px;font-weight:800;background:#2dd4bf;color:#042f2e;min-height:48px}
+button.act:disabled{opacity:.45;cursor:default}
+#timerbar{display:none;position:sticky;top:0;z-index:5;background:#134e4a;border:1px solid #2dd4bf;border-radius:14px;padding:10px 14px;font-weight:800;font-size:18px;margin:14px 0;justify-content:space-between}
+#timerbar.low{background:#7f1d1d;border-color:#f87171}
+.group{background:#1e293b;border-left:4px solid #f59e0b;border-radius:12px;padding:14px 16px;margin:18px 0;white-space:pre-wrap}
+.group b{color:#fbbf24}
+.q{background:#111c33;border:1px solid #263650;border-radius:16px;padding:16px;margin:12px 0}
+.q .stem{font-size:16px;white-space:pre-wrap}
+.q .stem b.qn{color:#7dd3fc}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{cursor:pointer;text-align:left;font:inherit;color:#e2e8f0;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:12px 14px;min-height:48px;line-height:1.6}
+.opt.sel{border-color:#2dd4bf;background:#134e4a}
+.opt.correct{border-color:#4ade80;background:#14532d}
+.opt.wrong{border-color:#f87171;background:#7f1d1d}
+.figwrap{overflow:auto;margin:10px 0}
+img.fig{max-width:100%;background:#fff;border-radius:10px;cursor:zoom-in}
+img.fig.zoom{max-width:none;width:170%;cursor:zoom-out}
+.exp{display:none;margin-top:12px;background:#0b1220;border:1px solid #334155;border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
+.exp .ans{font-weight:800;color:#4ade80}
+#result{display:none}
+#result .score{font-size:24px;font-weight:800;color:#2dd4bf}
+#result a{color:#7dd3fc}
+textarea{width:100%;min-height:130px;font:inherit;background:#0b1220;color:#e2e8f0;border:1px solid #334155;border-radius:12px;padding:12px}
+audio{width:100%;margin:8px 0}
+footer{color:#64748b;font-size:13px;margin-top:22px;line-height:1.8}
+footer a{color:#2dd4bf}
+#bookpanel{border:1px solid #334155;border-radius:14px;padding:14px;margin:12px 0;background:#0b1220}
+#bookchips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:1px solid #334155;background:#1e293b;border-radius:999px;padding:9px 14px;min-height:44px;font-weight:700}
+.chip.on{border-color:#2dd4bf;background:#134e4a;color:#99f6e4}
+.chip input{width:18px;height:18px;accent-color:#2dd4bf}
+.presetbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.preset{cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px;background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+#modesummary{font-weight:800;color:#7dd3fc}
+.warn{color:#fca5a5;font-weight:800}
+.booktag{display:inline-block;font-size:12px;font-weight:800;color:#042f2e;background:#7dd3fc;border-radius:999px;padding:1px 9px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.yeartag{display:inline-block;font-size:12px;font-weight:800;color:#451a03;background:#fbbf24;border-radius:999px;padding:1px 9px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.selfbtn{cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:8px 14px;min-height:44px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;margin:6px 6px 0 0}
+.selfbtn.on{background:#2dd4bf;color:#042f2e;border-color:#2dd4bf}
+@media(max-width:640px){h1{font-size:25px}}
+</style></head><body>
+<div class="wrap">
+<span class="preview"></span>
+<nav><a href="https://jim-learning.netlify.app/">← 回學習首頁</a><a href="cap-review.html">回會考複習</a><a href="cap-papers.html">歷屆整卷</a></nav>
+<h1>110–115 年會考英文依冊練習</h1>
+<div class="sub">彙整 110–115 年六屆會考英文題，依冊別挑題一起練；每題標年份與原題號。冊別依康軒英文文法進度標示；單字、閱讀與聽力理解題多標「綜合」，想練閱讀／聽力請勾「綜合」。聽力音檔為官方逐題音檔，練習可重播。</div>
+<div class="panel" id="startpanel">
+<p style="margin-top:0" id="loadmsg">正在載入 110–115 年題目…</p>
+<div id="bookpanel" hidden>
+<p class="sub" style="margin-top:0">勾選想練的冊別（可多選）。還沒教完的冊別先不要選。</p>
+<div id="bookchips"></div>
+<div class="presetbar">
+<button type="button" class="preset" data-preset="1-4">1–4冊（七八年級）</button>
+<button type="button" class="preset" data-preset="1-5">1–5冊（含九上）</button>
+<button type="button" class="preset" data-preset="all">全部</button>
+</div>
+<p class="warn" id="bookwarn" hidden>請先至少選一冊（或綜合），再按開始。</p>
+</div>
+<p id="modesummary"></p>
+<button class="act" id="startbtn" disabled>開始作答（計時開始）</button>
+<p class="sub" id="recent" style="margin-bottom:0"></p>
+<p class="sub" style="margin-bottom:0">成績只存這台裝置瀏覽器（jim_capbook_english），與整卷／單年依冊紀錄分開，不接上傳、不做雲端同步。</p>
+</div>
+<div id="timerbar"><span>剩餘時間 <span id="clock">--:--</span></span><span id="answered"></span></div>
+<div id="paper" hidden></div>
+<div class="panel" id="checkpanel" hidden>
+<button class="act" id="checkbtn">一鍵對答案</button>
+<span class="sub" id="checkhint"></span>
+</div>
+<div class="panel" id="result"></div>
+<footer>試題與答案來源：國中教育會考官方歷屆試題 <a href="https://cap.rcpet.edu.tw/">cap.rcpet.edu.tw</a>（110–115 年）。題目資料即時取自本站各年整卷頁，答案與解析與整卷頁一致；成績只存這台裝置瀏覽器（jim_capbook_english）。</footer>
+</div>
+<script>
+var SUBJECT="english", YEARS=[115,114,113,112,111,110], STORE_KEY="jim_capbook_english";
+var RATE=0;
+var ALL_BOOKS=[1,2,3,4,5,6,"綜合"];
+var POOL=[], GROUPS={}, selectedBooks=[], picks={}, activeItems=[], checked=false, startedAt=0, timerId=null, currentLimit=0, recordRef=null;
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+function bookLabel(b){return b==="綜合"?"綜合":"第"+b+"冊";}
+function extractVar(text,name){
+  var i=text.indexOf("var "+name+"="); if(i<0) throw new Error("找不到 "+name);
+  var j=text.indexOf("=",i)+1, start=j, depth=0, inStr=false, esc=false;
+  for(;j<text.length;j++){var c=text[j];
+    if(inStr){if(esc)esc=false;else if(c==="\\")esc=true;else if(c==='"')inStr=false;continue;}
+    if(c==='"')inStr=true;
+    else if(c==="["||c==="{")depth++;
+    else if(c==="]"||c==="}"){depth--;if(depth===0){j++;break;}}
+  }
+  var src=text.slice(start,j);
+  try{return JSON.parse(src);}catch(e){return (new Function("return ("+src+")"))();}
+}
+function normalizeAudio(year,audio){
+  if(!audio) return audio;
+  var m=String(audio).match(/track\d+\.mp3/);
+  return m?("cap-"+year+"-listening/"+m[0]):audio;
+}
+function ingest(year,items,sec){
+  var curGroup=null;
+  items.forEach(function(it,idx){
+    if(it.type==="group"){
+      curGroup=year+"-"+(sec||"")+"-g"+idx;
+      GROUPS[curGroup]={year:year,sec:sec,title:it.title,body:it.body,img:it.img,audio:normalizeAudio(year,it.audio)};
+      return;
+    }
+    if(it.type!=="q"&&it.type!=="nonchoice") return;
+    var copy={}; for(var k in it) copy[k]=it[k];
+    copy.year=year; copy.sec=sec; copy.group=curGroup;
+    copy.uid=year+"-"+(sec||"")+"-"+it.type+"-"+it.n;
+    copy._ord=idx+(sec==="l"?10000:0);
+    copy.audio=normalizeAudio(year,it.audio);
+    POOL.push(copy);
+  });
+}
+function loadAll(){
+  var jobs=YEARS.map(function(y){
+    return fetch("cap-"+y+"-"+SUBJECT+".html").then(function(r){
+      if(!r.ok) throw new Error(y+" 年頁面載入失敗（"+r.status+"）");
+      return r.text();
+    }).then(function(text){
+      if(SUBJECT==="english"){
+        var sec=extractVar(text,"SECTIONS");
+        ingest(y,sec.r.items,"r"); ingest(y,sec.l.items,"l");
+      }else{
+        ingest(y,extractVar(text,"ITEMS"),null);
+      }
+    });
+  });
+  return Promise.all(jobs).then(function(){
+    POOL.sort(function(a,b){return b.year-a.year||a._ord-b._ord;});
+  });
+}
+function selectedItems(){return POOL.filter(function(it){return selectedBooks.indexOf(it.book)>=0;});}
+function limitFor(items){
+  var mins=0;
+  items.forEach(function(it){
+    if(SUBJECT==="english") mins+= it.sec==="l" ? 25/21 : 60/43;
+    else mins+=RATE;
+  });
+  return Math.max(5,Math.round(mins));
+}
+function summaryText(){
+  var items=selectedItems();
+  if(!selectedBooks.length) return "請先選冊別。";
+  if(!items.length) return "依冊練習（"+selectedBooks.map(bookLabel).join("、")+"）：將出 0 題，請改選其他冊別。";
+  var nc=items.filter(function(it){return it.type==="nonchoice";}).length;
+  return "依冊練習（"+selectedBooks.map(bookLabel).join("、")+"，110–115 年）：將出 "+items.length+" 題"+(nc?"（含非選擇 "+nc+" 題）":"")+"，計時 "+limitFor(items)+" 分鐘。";
+}
+function updateUI(){
+  document.querySelectorAll("#bookchips input").forEach(function(cb){
+    var v=cb.value==="綜合"?"綜合":Number(cb.value);
+    cb.checked=selectedBooks.indexOf(v)>=0;
+    cb.parentNode.classList.toggle("on",cb.checked);
+  });
+  if(selectedBooks.length) document.getElementById("bookwarn").hidden=true;
+  document.getElementById("modesummary").textContent=summaryText();
+}
+function setSelectedBooks(books){
+  selectedBooks=ALL_BOOKS.filter(function(b){return books.indexOf(b)>=0;});
+  updateUI();
+}
+function showRecent(){
+  try{
+    var recs=JSON.parse(localStorage.getItem(STORE_KEY)||"[]");
+    if(recs.length){
+      document.getElementById("recent").textContent="最近紀錄："+recs.slice(-3).reverse().map(function(r){
+        return r.date+" "+r.books.map(bookLabel).join("、")+" 答對 "+r.correct+"/"+r.total;
+      }).join("；");
+    }
+  }catch(e){}
+}
+function initUI(){
+  var counts={}; POOL.forEach(function(it){counts[it.book]=(counts[it.book]||0)+1;});
+  document.getElementById("bookchips").innerHTML=ALL_BOOKS.map(function(b){
+    return '<label class="chip"><input type="checkbox" value="'+b+'">'+bookLabel(b)+"（"+(counts[b]||0)+" 題）</label>";
+  }).join("");
+  document.querySelectorAll("#bookchips input").forEach(function(cb){
+    cb.onchange=function(){
+      var v=cb.value==="綜合"?"綜合":Number(cb.value);
+      var next=selectedBooks.slice();
+      if(cb.checked&&next.indexOf(v)<0)next.push(v);
+      if(!cb.checked)next=next.filter(function(x){return x!==v;});
+      setSelectedBooks(next);
+    };
+  });
+  document.querySelectorAll(".preset").forEach(function(btn){
+    btn.onclick=function(){
+      var p=btn.dataset.preset;
+      setSelectedBooks(p==="1-4"?[1,2,3,4]:p==="1-5"?[1,2,3,4,5]:ALL_BOOKS.slice());
+    };
+  });
+  var params=new URLSearchParams(location.search);
+  var b=params.get("book");
+  if(b==="綜合") selectedBooks=["綜合"];
+  else if(b&&ALL_BOOKS.indexOf(Number(b))>=0) selectedBooks=[Number(b)];
+  else selectedBooks=[1,2,3,4];
+  document.getElementById("loadmsg").textContent="已載入 110–115 年共 "+POOL.length+" 題。先按開始才會顯示題目，點選作答，寫完按「一鍵對答案」看答對題數、用時與錯題清單；計時依題數比例計算，時間到自動對答案。";
+  document.getElementById("bookpanel").hidden=false;
+  document.getElementById("startbtn").disabled=false;
+  updateUI(); showRecent();
+}
+function groupHtml(g){
+  var h='<div class="group"><b><span class="yeartag">'+g.year+' 年</span>'+(g.title||"")+"</b>\n"+(g.body||"");
+  if(g.audio) h+='<audio controls preload="none" src="'+g.audio+'"></audio>';
+  if(g.img) h+='<div class="figwrap"><img class="fig" alt="原卷圖表" src="'+g.img+'" onclick="this.classList.toggle(\'zoom\')"></div><div class="sub">點圖可放大</div>';
+  return h+"</div>";
+}
+function render(){
+  var html="", shownGroups={};
+  activeItems.forEach(function(it){
+    if(it.group&&!shownGroups[it.group]&&GROUPS[it.group]){shownGroups[it.group]=true;html+=groupHtml(GROUPS[it.group]);}
+    var tags='<span class="yeartag">'+it.year+' 年</span><span class="booktag">'+bookLabel(it.book)+(it.bookNote?"（"+it.bookNote+"）":"")+"</span>";
+    if(it.type==="nonchoice"){
+      html+='<div class="q" id="q-'+it.uid+'"><div class="stem"><b class="qn">非選擇題第 '+it.n+' 題</b> '+tags+"\n"+it.stem+"</div>";
+      if(it.img) html+='<div class="figwrap"><img class="fig" alt="原卷圖表" src="'+it.img+'" onclick="this.classList.toggle(\'zoom\')"></div><div class="sub">點圖可放大</div>';
+      html+='<p class="sub">把完整解題過程寫在這裡（正式考試寫在答案卷欄位內）：</p><textarea id="nc-'+it.uid+'" placeholder="寫下你的解題過程與答案"></textarea><div class="exp" id="exp-'+it.uid+'"></div></div>';
+      return;
+    }
+    var secLabel=SUBJECT==="english"?(it.sec==="l"?"聽力":"閱讀")+" ":"";
+    html+='<div class="q" id="q-'+it.uid+'"><div class="stem"><b class="qn">'+secLabel+"第 "+it.n+' 題</b> '+tags+it.stem+"</div>";
+    if(it.audio) html+='<audio controls preload="none" src="'+it.audio+'"></audio>';
+    if(it.img) html+='<div class="figwrap"><img class="fig" alt="原卷圖表" src="'+it.img+'" onclick="this.classList.toggle(\'zoom\')"></div><div class="sub">點圖可放大</div>';
+    html+='<div class="opts">';
+    it.options.forEach(function(o,i){var L="ABCD"[i];
+      html+='<button type="button" class="opt" data-q="'+it.uid+'" data-l="'+L+'" onclick="pick(\''+it.uid+"','"+L+'\',this)">('+L+") "+o+"</button>";});
+    html+='</div><div class="exp" id="exp-'+it.uid+'"></div></div>';
+  });
+  document.getElementById("paper").innerHTML=html;
+}
+function pick(uid,l,btn){
+  if(checked)return; picks[uid]=l;
+  document.querySelectorAll('.opt[data-q="'+uid+'"]').forEach(function(b){b.classList.toggle("sel",b===btn);});
+  updateAnswered();
+}
+function choiceItems(){return activeItems.filter(function(it){return it.type==="q";});}
+function updateAnswered(){
+  var qs=choiceItems(), done=qs.filter(function(it){return picks[it.uid];}).length;
+  document.getElementById("answered").textContent="已作答 "+done+" / "+qs.length;
+  document.getElementById("checkhint").textContent=done<qs.length?"（還有 "+(qs.length-done)+" 題未作答，未作答以答錯計）":"";
+}
+function tick(){
+  var remain=currentLimit*60-(Date.now()-startedAt)/1000;
+  document.getElementById("clock").textContent=fmt(remain);
+  document.getElementById("timerbar").classList.toggle("low",remain<300);
+  if(remain<=0) check(true);
+}
+document.getElementById("startbtn").onclick=function(){
+  activeItems=selectedItems();
+  if(!selectedBooks.length||!activeItems.length){
+    document.getElementById("bookwarn").hidden=false;
+    document.getElementById("modesummary").textContent=summaryText();
+    return;
+  }
+  currentLimit=limitFor(activeItems);
+  render();
+  document.getElementById("paper").hidden=false;
+  document.getElementById("checkpanel").hidden=false;
+  document.getElementById("startpanel").hidden=true;
+  var bar=document.getElementById("timerbar"); bar.style.display="flex";
+  startedAt=Date.now(); tick(); timerId=setInterval(tick,500); updateAnswered();
+  window.scrollTo(0,0);
+};
+function selfAssess(uid,btn){
+  btn.parentNode.querySelectorAll(".selfbtn").forEach(function(b){b.classList.toggle("on",b===btn);});
+  if(recordRef){recordRef.self=recordRef.self||{};recordRef.self[uid]=btn.textContent;saveRecord();}
+}
+function saveRecord(){
+  try{
+    var recs=JSON.parse(localStorage.getItem(STORE_KEY)||"[]");
+    if(recordRef&&recs.indexOf(recordRef)<0) recs.push(recordRef);
+    localStorage.setItem(STORE_KEY,JSON.stringify(recs.slice(-50)));
+  }catch(e){}
+}
+function check(auto){
+  if(checked)return; checked=true; clearInterval(timerId);
+  var used=Math.min(currentLimit*60,(Date.now()-startedAt)/1000);
+  document.getElementById("clock").textContent=fmt(currentLimit*60-used)+"（已凍結）";
+  var qs=choiceItems(), correct=0, wrong=[];
+  qs.forEach(function(it){
+    var p=picks[it.uid]||"未作答", ok=it.free||p===it.ans;
+    if(ok)correct++; else wrong.push(it);
+    document.querySelectorAll('.opt[data-q="'+it.uid+'"]').forEach(function(b){
+      b.disabled=true;
+      if(b.dataset.l===it.ans) b.classList.add("correct");
+      else if(b.dataset.l===p&&!it.free) b.classList.add("wrong");
+    });
+    var exp=document.getElementById("exp-"+it.uid);
+    exp.style.display="block";
+    exp.innerHTML='<span class="ans">正確答案（'+it.ans+"）</span>　你的答案："+p+(it.free?"　✓ 官方一律給分":(ok?"　✓ 答對":"　✗ 答錯"))+"\n概念："+(it.concept||"")+"｜"+it.year+" 年第 "+it.n+" 題｜"+bookLabel(it.book)+"\n"+(it.exp||"");
+  });
+  activeItems.filter(function(it){return it.type==="nonchoice";}).forEach(function(it){
+    var exp=document.getElementById("exp-"+it.uid);
+    exp.style.display="block";
+    exp.innerHTML="概念："+(it.concept||"")+"｜"+it.year+" 年非選擇第 "+it.n+" 題｜"+bookLabel(it.book)+"\n"+(it.exp||"")+'\n<div>對照官方評分指引自評：<button type="button" class="selfbtn" onclick="selfAssess(\''+it.uid+'\',this)">三級分</button><button type="button" class="selfbtn" onclick="selfAssess(\''+it.uid+'\',this)">二級分</button><button type="button" class="selfbtn" onclick="selfAssess(\''+it.uid+'\',this)">一級分</button><button type="button" class="selfbtn" onclick="selfAssess(\''+it.uid+'\',this)">零級分</button></div>';
+  });
+  var d=new Date();
+  recordRef={date:d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate(),books:selectedBooks.slice(),total:qs.length,correct:correct,usedSec:Math.round(used),limitMin:currentLimit,auto:!!auto};
+  saveRecord();
+  var res=document.getElementById("result");
+  res.style.display="block";
+  var h='<div class="score">答對 '+correct+" / "+qs.length+" 題</div>";
+  h+="<p>"+(auto?"時間到，自動對答案。":"")+"用時 "+fmt(used)+"（計時 "+currentLimit+" 分鐘）｜冊別："+selectedBooks.map(bookLabel).join("、")+"｜110–115 年</p>";
+  if(wrong.length){
+    h+="<p><b>錯題清單（"+wrong.length+" 題）</b></p><ul>";
+    wrong.forEach(function(it){
+      h+='<li><a href="#q-'+it.uid+'">'+it.year+" 年"+(SUBJECT==="english"?(it.sec==="l"?"聽力":"閱讀"):"")+"第 "+it.n+" 題</a>｜"+bookLabel(it.book)+"｜"+(it.concept||"")+"｜正確答案（"+it.ans+"），你的答案："+(picks[it.uid]||"未作答")+"</li>";
+    });
+    h+="</ul>";
+  }else{
+    h+="<p>全部答對，沒有錯題。</p>";
+  }
+  h+='<p class="sub">成績已存這台裝置（'+STORE_KEY+'）。想再練一次，重新整理頁面即可。</p>';
+  res.innerHTML=h;
+  res.scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("checkbtn").onclick=function(){check(false);};
+loadAll().then(initUI).catch(function(e){
+  document.getElementById("loadmsg").innerHTML='<span class="warn">題目載入失敗：'+e.message+'。請確認網路後重新整理；若是直接開本機檔案，請改用線上網址開啟。</span>';
+});
+</script>
+</body></html>
