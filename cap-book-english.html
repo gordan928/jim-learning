@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>110–115 年會考英文依冊練習 · Jim</title><style>
+<title>108–115 年會考英文依冊練習 · Jim</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.75}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
 .preview{display:inline-block;background:#f59e0b;color:#111827;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;margin-bottom:12px}
@@ -52,10 +52,10 @@ footer a{color:#2dd4bf}
 <div class="wrap">
 <span class="preview"></span>
 <nav><a href="https://jim-learning.netlify.app/">← 回學習首頁</a><a href="cap-review.html">回會考複習</a><a href="cap-papers.html">歷屆整卷</a></nav>
-<h1>110–115 年會考英文依冊練習</h1>
-<div class="sub">彙整 110–115 年六屆會考英文題，依冊別挑題一起練；每題標年份與原題號。冊別依康軒英文文法進度標示；單字、閱讀與聽力理解題多標「綜合」，想練閱讀／聽力請勾「綜合」。聽力音檔為官方逐題音檔，練習可重播。</div>
+<h1>108–115 年會考英文依冊練習</h1>
+<div class="sub">彙整 108–115 年八屆會考英文題（109 年僅閱讀），依冊別挑題一起練；每題標年份與原題號。冊別依康軒英文文法進度標示；單字、閱讀與聽力理解題多標「綜合」，想練閱讀／聽力請勾「綜合」。聽力音檔為官方逐題音檔，練習可重播。</div>
 <div class="panel" id="startpanel">
-<p style="margin-top:0" id="loadmsg">正在載入 110–115 年題目…</p>
+<p style="margin-top:0" id="loadmsg">正在載入 108–115 年題目…</p>
 <div id="bookpanel" hidden>
 <p class="sub" style="margin-top:0">勾選想練的冊別（可多選）。還沒教完的冊別先不要選。</p>
 <div id="bookchips"></div>
@@ -78,10 +78,10 @@ footer a{color:#2dd4bf}
 <span class="sub" id="checkhint"></span>
 </div>
 <div class="panel" id="result"></div>
-<footer>試題與答案來源：國中教育會考官方歷屆試題 <a href="https://cap.rcpet.edu.tw/">cap.rcpet.edu.tw</a>（110–115 年）。題目資料即時取自本站各年整卷頁，答案與解析與整卷頁一致；成績只存這台裝置瀏覽器（jim_capbook_english）。</footer>
+<footer>試題與答案來源：國中教育會考官方歷屆試題 <a href="https://cap.rcpet.edu.tw/">cap.rcpet.edu.tw</a>（108–115 年）。題目資料即時取自本站各年整卷頁，答案與解析與整卷頁一致；成績只存這台裝置瀏覽器（jim_capbook_english）。</footer>
 </div>
 <script>
-var SUBJECT="english", YEARS=[115,114,113,112,111,110], STORE_KEY="jim_capbook_english";
+var SUBJECT="english", YEARS=[115,114,113,112,111,110,109,108], STORE_KEY="jim_capbook_english";
 var RATE=0;
 var ALL_BOOKS=[1,2,3,4,5,6,"綜合"];
 var POOL=[], GROUPS={}, selectedBooks=[], picks={}, activeItems=[], checked=false, startedAt=0, timerId=null, currentLimit=0, recordRef=null;
@@ -129,7 +129,7 @@ function loadAll(){
     }).then(function(text){
       if(SUBJECT==="english"){
         var sec=extractVar(text,"SECTIONS");
-        ingest(y,sec.r.items,"r"); ingest(y,sec.l.items,"l");
+        ingest(y,sec.r.items,"r"); if(sec.l) ingest(y,sec.l.items,"l");
       }else{
         ingest(y,extractVar(text,"ITEMS"),null);
       }
@@ -153,7 +153,7 @@ function summaryText(){
   if(!selectedBooks.length) return "請先選冊別。";
   if(!items.length) return "依冊練習（"+selectedBooks.map(bookLabel).join("、")+"）：將出 0 題，請改選其他冊別。";
   var nc=items.filter(function(it){return it.type==="nonchoice";}).length;
-  return "依冊練習（"+selectedBooks.map(bookLabel).join("、")+"，110–115 年）：將出 "+items.length+" 題"+(nc?"（含非選擇 "+nc+" 題）":"")+"，計時 "+limitFor(items)+" 分鐘。";
+  return "依冊練習（"+selectedBooks.map(bookLabel).join("、")+"，108–115 年）：將出 "+items.length+" 題"+(nc?"（含非選擇 "+nc+" 題）":"")+"，計時 "+limitFor(items)+" 分鐘。";
 }
 function updateUI(){
   document.querySelectorAll("#bookchips input").forEach(function(cb){
@@ -203,7 +203,7 @@ function initUI(){
   if(b==="綜合") selectedBooks=["綜合"];
   else if(b&&ALL_BOOKS.indexOf(Number(b))>=0) selectedBooks=[Number(b)];
   else selectedBooks=[1,2,3,4];
-  document.getElementById("loadmsg").textContent="已載入 110–115 年共 "+POOL.length+" 題。先按開始才會顯示題目，點選作答，寫完按「一鍵對答案」看答對題數、用時與錯題清單；計時依題數比例計算，時間到自動對答案。";
+  document.getElementById("loadmsg").textContent="已載入 108–115 年共 "+POOL.length+" 題。先按開始才會顯示題目，點選作答，寫完按「一鍵對答案」看答對題數、用時與錯題清單；計時依題數比例計算，時間到自動對答案。";
   document.getElementById("bookpanel").hidden=false;
   document.getElementById("startbtn").disabled=false;
   updateUI(); showRecent();
@@ -308,7 +308,7 @@ function check(auto){
   var res=document.getElementById("result");
   res.style.display="block";
   var h='<div class="score">答對 '+correct+" / "+qs.length+" 題</div>";
-  h+="<p>"+(auto?"時間到，自動對答案。":"")+"用時 "+fmt(used)+"（計時 "+currentLimit+" 分鐘）｜冊別："+selectedBooks.map(bookLabel).join("、")+"｜110–115 年</p>";
+  h+="<p>"+(auto?"時間到，自動對答案。":"")+"用時 "+fmt(used)+"（計時 "+currentLimit+" 分鐘）｜冊別："+selectedBooks.map(bookLabel).join("、")+"｜108–115 年</p>";
   if(wrong.length){
     h+="<p><b>錯題清單（"+wrong.length+" 題）</b></p><ul>";
     wrong.forEach(function(it){

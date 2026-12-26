@@ -178,14 +178,15 @@ function listeningDone(){return store.get('jim_eng_listening_done',[])}
 function toggleListeningDone(n){const a=listeningDone();store.set('jim_eng_listening_done',a.includes(n)?a.filter(x=>x!==n):[...a,n]);render()}
 function listeningView(){
  const done=listeningDone();
- const years=[115,114,113,112,111,110];
+ const years=[115,114,113,112,111,110,108];
  $('#view').innerHTML=`<section class="panel"><h2>🎧 國中英聽練習（好題聯播網 · 共 ${LISTENING_EPS.length} 集）</h2>
  <div class="sub">每天一集，先按暫停自己想，再聽講解。已完成 ${done.length}／${LISTENING_EPS.length} 集，標記只存在這台裝置。</div>
  <div style="margin-top:14px">${LISTENING_EPS.map(e=>`<div class="row"><div><b>第 ${e[0]} 集</b>${done.includes(e[0])?'<span class="badge">✅ 已聽完</span>':''}<div class="sub">${esc(e[2])}</div></div><div class="flex"><a class="act" href="https://youtu.be/${e[1]}" target="_blank" rel="noopener">▶️ 看影片</a><button class="act ghost" onclick="toggleListeningDone(${e[0]})">${done.includes(e[0])?'取消完成':'標記完成'}</button></div></div>`).join('')}</div></section>
- <section class="panel"><h2>🎯 會考歷屆聽力（110–115 年）</h2>
- <div class="sub">每屆聽力 21 題、25 分鐘，官方逐題音檔可重播。點年份進整卷頁，選聽力段作答；也可以到依冊練習勾「綜合」跨年一起練。</div>
+ <section class="panel"><h2>🎯 會考歷屆聽力（108、110–115 年）</h2>
+ <div class="sub">每屆聽力 21 題、25 分鐘，官方逐題音檔可重播。109 年聽力因疫情停考，僅閱讀（見下方卡片）。點年份進整卷頁，選聽力段作答；也可以到依冊練習勾「綜合」跨年一起練。</div>
  <div class="grid" style="margin-top:14px">${years.map(y=>`<div class="card"><b>${y} 年會考英文</b><small>聽力 21 題 · 25 分鐘</small><a class="act" href="cap-${y}-english.html">練聽力</a></div>`).join('')}
- <div class="card"><b>跨年依冊聽力</b><small>110–115 年彙整，勾「綜合」</small><a class="act" href="cap-book-english.html">跨年一起練</a></div></div></section>`;
+ <div class="card"><b>109 年會考英文</b><small>聽力因疫情停考，僅閱讀 41 題 · 60 分鐘</small><a class="act" href="cap-109-english.html">練閱讀</a></div>
+ <div class="card"><b>跨年依冊聽力</b><small>108–115 年彙整，勾「綜合」</small><a class="act" href="cap-book-english.html">跨年一起練</a></div></div></section>`;
 }
 
 (function(){const q=new URLSearchParams(location.search).get('tab');const h=location.hash.replace('#','');const t=['vocab','grammar','listening'].includes(q)?q:(['vocab','grammar','listening'].includes(h)?h:'vocab');showTab(t)})();
