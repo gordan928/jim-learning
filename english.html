@@ -19,6 +19,7 @@ button.act.ghost{background:#334155;color:#e2e8f0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px 14px;margin-bottom:8px;flex-wrap:wrap}
 .badge{display:inline-block;background:#134e4a;color:#5eead4;border:1px solid #2dd4bf;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:8px}
 .badge.lv2{background:#334155;color:#cbd5e1;border-color:#64748b}
+.badge.lv3{background:#451a03;color:#fbbf24;border-color:#f59e0b}
 select,input[type=text]{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:12px;padding:11px 12px;font:inherit;min-height:44px}
 .flash{text-align:center;padding:28px 16px}.flash .w{font-size:40px;font-weight:800;margin:10px 0}
 .flash .zh{font-size:22px;color:#5eead4;margin:8px 0}.flash .ex{color:#cbd5e1;line-height:1.7}
@@ -34,8 +35,8 @@ footer{color:#64748b;font-size:13px;margin-top:18px;text-align:center;line-heigh
 <a class="home" href="grade9.html">📚 九年級學習</a>
 <a class="home" href="cap-review.html">🎯 會考複習</a>
 <h1>🔤 英文・文法・聽力</h1>
-<div class="sub">會考 2000 單字＋文法總複習＋英聽練習。先背基本 1200 字，再補其他常用 800 字；文法依主題練，錯題會記下來；聽力每天一集。</div>
-<div class="note" id="srcNote">字表來源：教育部《十二年國民基本教育課程綱要 語文領域－英語文》附錄五「參考字彙表（2,000 字）」，基本 1,200 字＋其他常用 800 字。實際條數載入後顯示；中文釋義為學習用整理。進度只存在這台裝置。</div>
+<div class="sub">會考 2000 單字＋超綱補充 11 字＋文法總複習＋英聽練習。先背基本 1200 字，再補其他常用 800 字；超綱補充是 108–115 會考閱讀跨年重複出現、但不在 2000 單表內的字；文法依主題練，錯題會記下來；聽力每天一集。</div>
+<div class="note" id="srcNote">字表來源：教育部《十二年國民基本教育課程綱要 語文領域－英語文》附錄五「參考字彙表（2,000 字）」，基本 1,200 字＋其他常用 800 字（實際 2,005 條）；另加「會考超綱補充」11 字，是 108–115 年會考英文閱讀跨年重複出現、但不在 2000 單表內的字，不屬於教育部字表。中文釋義為學習用整理。進度只存在這台裝置。</div>
 <div class="tabs">
 <button id="tabVocab" class="active" onclick="showTab('vocab')">📖 單字</button>
 <button id="tabGrammar" onclick="showTab('grammar')">✏️ 文法總複習</button>
@@ -57,6 +58,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function speak(t){const u=new SpeechSynthesisUtterance(t.replace(/\([^)]*\)/g,''));u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function baseWord(w){return w.replace(/\s*\([^)]*\)/g,'').split('/')[0].trim()}
+function lvName(x){return x.lv===1?'基本':x.lv===2?'其他常用':'超綱補充'}
 function showTab(t){tab=t;stopTimer();quiz=null;$('#tabVocab').classList.toggle('active',t==='vocab');$('#tabGrammar').classList.toggle('active',t==='grammar');$('#tabListening').classList.toggle('active',t==='listening');history.replaceState(null,'','#'+t);render()}
 function pool(){return W.filter(x=>(!level||x.lv===level)&&(!letter||baseWord(x.w)[0].toUpperCase()===letter)&&(!query||x.w.toLowerCase().includes(query)||x.zh.includes(query)))}
 function wrongWords(){return store.get('jim_eng_wrong',[])}
@@ -64,10 +66,10 @@ function addWrong(w){const a=wrongWords();if(!a.includes(w)){a.push(w);store.set
 function removeWrong(w){store.set('jim_eng_wrong',wrongWords().filter(x=>x!==w))}
 function render(){if(tab==='vocab')vocabView();else if(tab==='grammar')grammarView();else listeningView()}
 function vocabView(){
- const basic=W.filter(x=>x.lv===1).length,other=W.length-basic,p=pool(),per=60,pages=Math.max(1,Math.ceil(p.length/per));page=Math.min(page,pages-1);
+ const basic=W.filter(x=>x.lv===1).length,other=W.filter(x=>x.lv===2).length,sup=W.filter(x=>x.lv===3).length,p=pool(),per=60,pages=Math.max(1,Math.ceil(p.length/per));page=Math.min(page,pages-1);
  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  $('#view').innerHTML=`<section class="panel"><h2>會考單字（共 ${W.length} 條）</h2>
- <div class="sub">基本 ${basic} 條 · 其他常用 ${other} 條 · 錯字本 ${wrongWords().length} 字</div>
+ <div class="sub">基本 ${basic} 條 · 其他常用 ${other} 條 · 超綱補充 ${sup} 字 · 錯字本 ${wrongWords().length} 字</div>
  <div class="flex">
   <button class="act" onclick="startCards()">🃏 閃卡（目前篩選）</button>
   <button class="act" onclick="startMixed()">📝 混合測驗 40 題／20 分鐘</button>
@@ -77,6 +79,7 @@ function vocabView(){
   <button class="chip ${level===0?'active':''}" onclick="level=0;page=0;render()">全部</button>
   <button class="chip ${level===1?'active':''}" onclick="level=1;page=0;render()">基本 1200</button>
   <button class="chip ${level===2?'active':''}" onclick="level=2;page=0;render()">其他常用 800</button>
+  <button class="chip ${level===3?'active':''}" onclick="level=3;page=0;render()">超綱補充 ${sup}</button>
   <select onchange="letter=this.value;page=0;render()"><option value="">全部字母</option>${letters.map(l=>`<option ${letter===l?'selected':''}>${l}</option>`).join('')}</select>
   <input type="text" placeholder="搜尋英文或中文" value="${esc(query)}" oninput="query=this.value.trim().toLowerCase();page=0;renderListOnly()">
  </div>
@@ -87,14 +90,14 @@ function renderListOnly(){
  const p=pool(),per=60,pages=Math.max(1,Math.ceil(p.length/per));page=Math.min(page,pages-1);
  const slice=p.slice(page*per,page*per+per);
  $('#listBox').innerHTML=`<div class="sub" style="margin:8px 0">顯示 ${p.length} 條 · 第 ${page+1}／${pages} 頁</div>`+
- slice.map(x=>`<div class="row"><div><b>${esc(x.w)}</b><span class="badge ${x.lv===2?'lv2':''}">${x.lv===1?'基本':'其他常用'}</span><div class="sub">${esc(x.zh)} · ${esc(x.topic)}</div></div><button class="act ghost" onclick="speak('${esc(baseWord(x.w)).replace(/'/g,"\\'")}')">🔊 發音</button></div>`).join('')+
+ slice.map(x=>`<div class="row"><div><b>${esc(x.w)}</b><span class="badge ${x.lv===2?'lv2':x.lv===3?'lv3':''}">${lvName(x)}</span><div class="sub">${esc(x.zh)} · ${esc(x.topic)}</div></div><button class="act ghost" onclick="speak('${esc(baseWord(x.w)).replace(/'/g,"\\'")}')">🔊 發音</button></div>`).join('')+
  `<div class="flex"><button class="act ghost" ${page===0?'disabled':''} onclick="page--;renderListOnly()">上一頁</button><button class="act ghost" ${page>=pages-1?'disabled':''} onclick="page++;renderListOnly()">下一頁</button></div>`;
 }
 function startCards(){cardPool=shuffle(pool());if(!cardPool.length)return;cardIdx=0;cardShow=false;cardView()}
 function similar(x){return W.filter(y=>y!==x&&(y.w.startsWith(baseWord(x.w).slice(0,3))||y.topic===x.topic)).slice(0,3)}
 function cardView(){
  const x=cardPool[cardIdx%cardPool.length];
- $('#view').innerHTML=`<section class="panel flash"><div class="sub">閃卡 ${cardIdx%cardPool.length+1}／${cardPool.length} · ${x.lv===1?'基本':'其他常用'} · ${esc(x.topic)}</div>
+ $('#view').innerHTML=`<section class="panel flash"><div class="sub">閃卡 ${cardIdx%cardPool.length+1}／${cardPool.length} · ${lvName(x)} · ${esc(x.topic)}</div>
  <div class="w">${esc(x.w)}</div>
  <button class="act ghost" onclick="speak('${esc(baseWord(x.w)).replace(/'/g,"\\'")}')">🔊 發音</button>
  ${cardShow?`<div class="zh">${esc(x.zh)}</div><div class="ex">易混淆／同類：${similar(x).map(y=>esc(y.w)+'（'+esc(y.zh)+'）').join('、')||'—'}</div>`:'<div class="ex" style="margin:16px 0">先想中文意思，再翻卡</div>'}
@@ -112,15 +115,17 @@ function wrongView(){
 const CONTEXT=[["The doctor told me to drink more ___ and rest.","water"],["Please ___ the door before you leave.","close"],["She was ___ because she lost her keys.","sad"],["The train was late, so we had to ___ for an hour.","wait"],["He reads English every day to ___ his listening.","improve"],["Don't ___ your bag on the bus.","forget"],["The weather is ___ today; take an umbrella.","rainy"],["I need to ___ money for a new bike.","save"],["The baby is sleeping. Please be ___.","quiet"],["She ___ to school by bus every morning.","goes"],["This book is too ___ for me to understand.","difficult"],["He was ___ after running for an hour.","tired"],["Please write your name at the ___ of the page.","top"],["The store is ___ on Sundays.","closed"],["We should ___ the environment by recycling.","protect"],["She asked the teacher a ___ about the homework.","question"],["The movie was so ___ that everyone laughed.","funny"],["He ___ his homework before dinner.","finished"],["I ___ my friend at the station yesterday.","met"],["The soup needs more ___; it has no taste.","salt"],["She is ___ of dogs and won't go near them.","afraid"],["Please ___ me the truth.","tell"],["The road is ___ at night, so drive carefully.","dark"],["He made a ___ and apologized.","mistake"],["We ___ a party for her birthday last week.","had"],["The teacher asked us to ___ carefully.","listen"],["She wears glasses because she cannot see ___.","clearly"],["I am ___ in music and play the piano.","interested"],["The box is too ___ for one person to carry.","heavy"],["He ___ English very well.","speaks"]];
 function distract(x,n,field){const same=shuffle(W.filter(y=>y!==x&&y.topic===x.topic));const rest=shuffle(W.filter(y=>y!==x&&!same.includes(y)));const out=[];for(const y of[...same,...rest]){const v=field==='zh'?y.zh:baseWord(y.w);if(v!==(field==='zh'?x.zh:baseWord(x.w))&&!out.includes(v))out.push(v);if(out.length===n)break}return out}
 function startMixed(){
- const p=shuffle(pool().length>=40?pool():W);const types=['e2c','c2e','spell','context'];quiz={kind:'vocab',qs:[],ans:{},done:false};
+ const basePool=pool();const total=basePool.length>=40?40:basePool.length;
+ const p=shuffle(basePool.length>=40?basePool:(basePool.length?basePool:W));
+ const types=total<40?['e2c','c2e','spell']:['e2c','c2e','spell','context'];quiz={kind:'vocab',qs:[],ans:{},done:false};
  const ctx=shuffle(CONTEXT.map(c=>({s:c[0],w:c[1],x:W.find(y=>baseWord(y.w)===c[1])})).filter(c=>c.x));
- for(let i=0;i<40;i++){const t=types[i%4];let x=p[i];
+ for(let i=0;i<total;i++){const t=types[i%types.length];let x=p[i%p.length];
   if(t==='context'&&ctx.length){const c=ctx.pop();x=c.x;quiz.qs.push({t,x,stem:c.s,opts:shuffle([baseWord(x.w),...distract(x,3,'w')]),a:baseWord(x.w)})}
   else if(t==='e2c')quiz.qs.push({t,x,stem:x.w,opts:shuffle([x.zh,...distract(x,3,'zh')]),a:x.zh});
   else if(t==='c2e')quiz.qs.push({t,x,stem:x.zh,opts:shuffle([baseWord(x.w),...distract(x,3,'w')]),a:baseWord(x.w)});
   else quiz.qs.push({t:'spell',x,stem:x.zh,a:baseWord(x.w).toLowerCase()});
  }
- quizView();startTimer(20*60,()=>finishQuiz());
+ quizView();startTimer(total*30,()=>finishQuiz());
 }
 function startTimer(sec,onEnd){stopTimer();left=sec;const tick=()=>{const el=$('#timer');if(el)el.textContent='⏳ 剩 '+Math.floor(left/60)+'分'+String(left%60).padStart(2,'0')+'秒';if(left<=0){stopTimer();onEnd()}left--};tick();timerInt=setInterval(tick,1000)}
 function stopTimer(){if(timerInt)clearInterval(timerInt);timerInt=null}
@@ -159,7 +164,7 @@ function finishQuiz(){
 function grammarView(){
  const weak=store.get('jim_eng_weak',{});const hist=store.get('jim_eng_history',[]).filter(h=>h.kind==='grammar').slice(0,3);
  $('#view').innerHTML=`<section class="panel"><h2>文法總複習（${G.length} 主題 · ${G.reduce((s,t)=>s+t.qs.length,0)} 題）</h2>
- <div class="sub">每主題先看規則與例句，再隨機抽 20 題限時練習（含好題聯播網第1-4冊文法200題，依主題分類；關係代名詞、被動等第5-6冊主題為原創補充）。${hist.length?'最近：'+hist.map(h=>esc(h.topic)+' '+h.correct+'/'+h.total).join('、'):''}</div>
+ <div class="sub">每主題先看規則與例句，再隨機抽 20 題限時練習（含好題聯播網第1-4冊文法200題，依主題分類；關係代名詞、被動等第5-6冊主題為原創補充；另依108–115會考常考缺口原創補充代動詞、反身代名詞、使役與感官動詞、過去進行 when/while）。${hist.length?'最近：'+hist.map(h=>esc(h.topic)+' '+h.correct+'/'+h.total).join('、'):''}</div>
  <div class="grid" style="margin-top:14px">${G.map((t,i)=>`<div class="card"><b>${esc(t.name)}</b><small>${t.qs.length} 題${weak[t.name]?' · 累計錯 '+weak[t.name]+' 題':''}</small><button class="act" onclick="topicView(${i})">看規則＋練習</button></div>`).join('')}</div></section>`;
 }
 function topicView(i){
