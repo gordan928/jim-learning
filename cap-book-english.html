@@ -40,6 +40,8 @@ footer a{color:#2dd4bf}
 .chip.on{border-color:#2dd4bf;background:#134e4a;color:#99f6e4}
 .chip input{width:18px;height:18px;accent-color:#2dd4bf}
 .presetbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.preset.on{background:#134e4a;border-color:#2dd4bf;color:#99f6e4}
+.countbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .preset{cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px;background:#1e293b;color:#e2e8f0;border:1px solid #334155}
 #modesummary{font-weight:800;color:#7dd3fc}
 .warn{color:#fca5a5;font-weight:800}
@@ -64,6 +66,12 @@ footer a{color:#2dd4bf}
 <button type="button" class="preset" data-preset="1-5">1–5冊（含九上）</button>
 <button type="button" class="preset" data-preset="all">全部</button>
 </div>
+<div class="countbar"><span class="sub">本次題數：</span>
+<button type="button" class="preset countbtn" data-count="15">15 題</button>
+<button type="button" class="preset countbtn on" data-count="25">25 題</button>
+<button type="button" class="preset countbtn" data-count="50">50 題</button>
+<button type="button" class="preset countbtn" data-count="all">全部</button>
+</div>
 <p class="warn" id="bookwarn" hidden>請先至少選一冊（或綜合），再按開始。</p>
 </div>
 <p id="modesummary"></p>
@@ -84,7 +92,7 @@ footer a{color:#2dd4bf}
 var SUBJECT="english", YEARS=[115,114,113,112,111,110,109,108], STORE_KEY="jim_capbook_english";
 var RATE=0;
 var ALL_BOOKS=[1,2,3,4,5,6,"綜合"];
-var POOL=[], GROUPS={}, selectedBooks=[], picks={}, activeItems=[], checked=false, startedAt=0, timerId=null, currentLimit=0, recordRef=null;
+var POOL=[], GROUPS={}, selectedBooks=[], selectedCount=25, plannedItems=[], picks={}, activeItems=[], checked=false, startedAt=0, timerId=null, currentLimit=0, recordRef=null;
 function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
 function bookLabel(b){return b==="綜合"?"綜合":"第"+b+"冊";}
 function extractVar(text,name){
@@ -137,9 +145,31 @@ function loadAll(){
   });
   return Promise.all(jobs).then(function(){
     POOL.sort(function(a,b){return b.year-a.year||a._ord-b._ord;});
+    POOL.forEach(function(it,i){it._poolIdx=i;});
+    var gcount={};
+    POOL.forEach(function(it){if(it.type==="q"&&it.group)gcount[it.group]=(gcount[it.group]||0)+1;});
+    Object.keys(GROUPS).forEach(function(id){
+      var g=GROUPS[id], n=gcount[id]||0;
+      g.passage=(n>=2&&n<=6&&(((g.body||"").length>90)||!!g.img));
+    });
   });
 }
 function selectedItems(){return POOL.filter(function(it){return selectedBooks.indexOf(it.book)>=0;});}
+function drawItems(pool){
+  if(selectedCount==="all"||pool.length<=selectedCount) return pool.slice();
+  var units=[], byKey={};
+  pool.forEach(function(it){
+    var key=(it.type==="q"&&it.group&&GROUPS[it.group]&&GROUPS[it.group].passage)?("g:"+it.group):("q:"+it.uid);
+    if(!byKey[key]){byKey[key]=[];units.push(byKey[key]);}
+    byKey[key].push(it);
+  });
+  for(var i=units.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=units[i];units[i]=units[j];units[j]=t;}
+  var out=[];
+  for(var k=0;k<units.length&&out.length<selectedCount;k++) out=out.concat(units[k]);
+  out.sort(function(a,b){return a._poolIdx-b._poolIdx;});
+  return out;
+}
+function refreshPlan(){plannedItems=drawItems(selectedItems());}
 function limitFor(items){
   var mins=0;
   items.forEach(function(it){
@@ -149,11 +179,12 @@ function limitFor(items){
   return Math.max(5,Math.round(mins));
 }
 function summaryText(){
-  var items=selectedItems();
+  var pool=selectedItems(), items=plannedItems;
   if(!selectedBooks.length) return "請先選冊別。";
-  if(!items.length) return "依冊練習（"+selectedBooks.map(bookLabel).join("、")+"）：將出 0 題，請改選其他冊別。";
+  if(!pool.length) return "依冊練習（"+selectedBooks.map(bookLabel).join("、")+"）：題池共 0 題，請改選其他冊別。";
   var nc=items.filter(function(it){return it.type==="nonchoice";}).length;
-  return "依冊練習（"+selectedBooks.map(bookLabel).join("、")+"，108–115 年）：將出 "+items.length+" 題"+(nc?"（含非選擇 "+nc+" 題）":"")+"，計時 "+limitFor(items)+" 分鐘。";
+  var drawLabel=selectedCount==="all"?"本次全部 "+items.length+" 題":"本次抽 "+items.length+" 題";
+  return "依冊練習（"+selectedBooks.map(bookLabel).join("、")+"，108–115 年）：題池共 "+pool.length+" 題，"+drawLabel+(nc?"（含非選擇 "+nc+" 題）":"")+"，計時 "+limitFor(items)+" 分鐘。";
 }
 function updateUI(){
   document.querySelectorAll("#bookchips input").forEach(function(cb){
@@ -161,11 +192,15 @@ function updateUI(){
     cb.checked=selectedBooks.indexOf(v)>=0;
     cb.parentNode.classList.toggle("on",cb.checked);
   });
+  document.querySelectorAll(".countbtn").forEach(function(btn){
+    btn.classList.toggle("on",String(selectedCount)===btn.dataset.count);
+  });
   if(selectedBooks.length) document.getElementById("bookwarn").hidden=true;
   document.getElementById("modesummary").textContent=summaryText();
 }
 function setSelectedBooks(books){
   selectedBooks=ALL_BOOKS.filter(function(b){return books.indexOf(b)>=0;});
+  refreshPlan();
   updateUI();
 }
 function showRecent(){
@@ -173,7 +208,7 @@ function showRecent(){
     var recs=JSON.parse(localStorage.getItem(STORE_KEY)||"[]");
     if(recs.length){
       document.getElementById("recent").textContent="最近紀錄："+recs.slice(-3).reverse().map(function(r){
-        return r.date+" "+r.books.map(bookLabel).join("、")+" 答對 "+r.correct+"/"+r.total;
+        return r.date+" "+r.books.map(bookLabel).join("、")+(r.count?"（"+(r.count==="all"?"全部":r.count+" 題")+"）":"")+" 答對 "+r.correct+"/"+r.total;
       }).join("；");
     }
   }catch(e){}
@@ -198,6 +233,13 @@ function initUI(){
       setSelectedBooks(p==="1-4"?[1,2,3,4]:p==="1-5"?[1,2,3,4,5]:ALL_BOOKS.slice());
     };
   });
+  document.querySelectorAll(".countbtn").forEach(function(btn){
+    btn.onclick=function(){
+      selectedCount=btn.dataset.count==="all"?"all":Number(btn.dataset.count);
+      refreshPlan();
+      updateUI();
+    };
+  });
   var params=new URLSearchParams(location.search);
   var b=params.get("book");
   if(b==="綜合") selectedBooks=["綜合"];
@@ -206,6 +248,7 @@ function initUI(){
   document.getElementById("loadmsg").textContent="已載入 108–115 年共 "+POOL.length+" 題。先按開始才會顯示題目，點選作答，寫完按「一鍵對答案」看答對題數、用時與錯題清單；計時依題數比例計算，時間到自動對答案。";
   document.getElementById("bookpanel").hidden=false;
   document.getElementById("startbtn").disabled=false;
+  refreshPlan();
   updateUI(); showRecent();
 }
 function groupHtml(g){
@@ -217,7 +260,7 @@ function groupHtml(g){
 function render(){
   var html="", shownGroups={};
   activeItems.forEach(function(it){
-    if(it.group&&!shownGroups[it.group]&&GROUPS[it.group]){shownGroups[it.group]=true;html+=groupHtml(GROUPS[it.group]);}
+    if(it.group&&!shownGroups[it.group]&&GROUPS[it.group]&&!(it.type==="nonchoice"&&GROUPS[it.group].passage)){shownGroups[it.group]=true;html+=groupHtml(GROUPS[it.group]);}
     var tags='<span class="yeartag">'+it.year+' 年</span><span class="booktag">'+bookLabel(it.book)+(it.bookNote?"（"+it.bookNote+"）":"")+"</span>";
     if(it.type==="nonchoice"){
       html+='<div class="q" id="q-'+it.uid+'"><div class="stem"><b class="qn">非選擇題第 '+it.n+' 題</b> '+tags+"\n"+it.stem+"</div>";
@@ -254,7 +297,8 @@ function tick(){
   if(remain<=0) check(true);
 }
 document.getElementById("startbtn").onclick=function(){
-  activeItems=selectedItems();
+  if(!plannedItems.length) refreshPlan();
+  activeItems=plannedItems.slice();
   if(!selectedBooks.length||!activeItems.length){
     document.getElementById("bookwarn").hidden=false;
     document.getElementById("modesummary").textContent=summaryText();
@@ -303,7 +347,7 @@ function check(auto){
     exp.innerHTML="概念："+(it.concept||"")+"｜"+it.year+" 年非選擇第 "+it.n+" 題｜"+bookLabel(it.book)+"\n"+(it.exp||"")+'\n<div>對照官方評分指引自評：<button type="button" class="selfbtn" onclick="selfAssess(\''+it.uid+'\',this)">三級分</button><button type="button" class="selfbtn" onclick="selfAssess(\''+it.uid+'\',this)">二級分</button><button type="button" class="selfbtn" onclick="selfAssess(\''+it.uid+'\',this)">一級分</button><button type="button" class="selfbtn" onclick="selfAssess(\''+it.uid+'\',this)">零級分</button></div>';
   });
   var d=new Date();
-  recordRef={date:d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate(),books:selectedBooks.slice(),total:qs.length,correct:correct,usedSec:Math.round(used),limitMin:currentLimit,auto:!!auto};
+  recordRef={date:d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate(),books:selectedBooks.slice(),count:selectedCount,poolTotal:selectedItems().length,total:qs.length,correct:correct,usedSec:Math.round(used),limitMin:currentLimit,auto:!!auto};
   saveRecord();
   var res=document.getElementById("result");
   res.style.display="block";
