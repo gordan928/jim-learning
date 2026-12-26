@@ -42,10 +42,38 @@ button.preset{cursor:pointer;font:inherit;font-weight:800;color:#a5f3fc;backgrou
 #modesummary{font-weight:800;color:#2dd4bf}
 #modehint{color:#fbbf24;font-weight:800;min-height:1.75em}
 @media(max-width:640px){h1{font-size:25px}}
+
+/* jim-theme-v2 深色藍灰科技風（與模擬專區一致） */
+body{background:linear-gradient(180deg,#0b1220,#0f172a 240px)!important;background-attachment:fixed}
+h1{letter-spacing:.5px}h2{color:#e2e8f0}h3{color:#93c5fd}
+a.home,nav a{color:#60a5fa!important}
+section.subject,section.year,section.panel,.panel{background:linear-gradient(160deg,#16223a,#111c33)!important;border:1px solid #2e3d55!important;border-radius:18px!important;box-shadow:0 6px 18px #0006}
+.card,.entry,.countdown{background:linear-gradient(160deg,#1c2739,#141e2e)!important;border:1px solid #2e3d55!important;border-radius:16px!important;box-shadow:0 6px 18px #0006;transition:transform .15s,border-color .15s}
+.card:hover,.entry:hover{transform:translateY(-2px);border-color:#3b82f6!important}
+.entry.active{border-color:#3b82f6!important;background:linear-gradient(160deg,#1e3a5f,#16283f)!important}
+.countdown b{color:#60a5fa!important}
+button.act,a.act,.act{background:linear-gradient(180deg,#2f6fed,#1d4ed8)!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:0 4px 12px #1d4ed855;min-height:46px}
+button.act:disabled{opacity:.5}
+.act.ghost,button.ghost{background:#334155!important;color:#e2e8f0!important;box-shadow:none}
+.tabs button,.chip,.preset,.bookopt{background:#1c2739!important;border:1px solid #3a4a63!important;color:#e2e8f0!important;border-radius:999px;min-height:44px}
+.tabs button.active,.chip.active,.chip.on,.preset.on,.countbtn.on,.bookopt.on{background:linear-gradient(180deg,#2f6fed,#1d4ed8)!important;color:#fff!important;border-color:#60a5fa!important}
+.q{background:#16202f!important;border:1px solid #2e3d55!important;border-radius:16px!important}
+.group{background:#172554!important;border-left:4px solid #3b82f6!important;border-radius:8px!important}
+.opt{background:#0d1524!important;border:1px solid #3a4a63!important;color:#e2e8f0!important;border-radius:10px!important;min-height:46px}
+.opt.sel{background:#1d4ed8!important;border-color:#60a5fa!important}
+.opt.right{background:#14532d!important;border-color:#4ade80!important}
+.opt.wrong{background:#7f1d1d!important;border-color:#f87171!important}
+.exp{background:#111827!important;border-radius:8px}
+#timerbar,.timerbar{background:#0f172acc!important;border:1px solid #2e3d55!important;backdrop-filter:blur(6px)}
+#timerbar.low,.timerbar.low{background:#7f1d1d!important}
+img.fig{background:#fff;border-radius:8px}
+input,textarea,select{background:#0d1524!important;color:#e2e8f0!important;border:1px solid #475569!important;border-radius:10px}
+.badge,.booktag{background:#334155;color:#e2e8f0;border-radius:6px}
+@media(max-width:640px){.wrap{padding:16px 12px 44px}button.act,a.act{min-height:48px}}
 </style></head><body>
 <div class="wrap">
-<span class="preview"></span>
-<nav><a href="https://jim-learning.netlify.app/">← 回學習首頁</a><a href="cap-review.html">回會考複習</a><a href="cap-papers.html">歷屆整卷</a></nav>
+<span class="preview">預覽版 · 尚未上傳</span>
+<nav><a href="index.html">← 回學習首頁</a><a href="cap-review.html">回會考複習</a><a href="cap-papers.html">歷屆整卷</a></nav>
 <h1>111 年會考數學整卷</h1>
 <div class="sub">第一部分選擇題 25 題＋第二部分非選擇題 2 題｜正式時間 80 分鐘｜圖表為原卷裁切，點圖可放大</div>
 <div class="panel" id="startpanel">
@@ -75,7 +103,7 @@ button.preset{cursor:pointer;font:inherit;font-weight:800;color:#a5f3fc;backgrou
 <span class="sub" id="checkhint"></span>
 </div>
 <div class="panel" id="result"></div>
-<footer>來源：國中教育會考推動工作委員會 111 年試題公告 <a href="https://cap.rcpet.edu.tw/exam/111/111exam.html" style="color:#2dd4bf">https://cap.rcpet.edu.tw/exam/111/111exam.html</a>（111年數學試題、111年參考答案、數學非選擇題第一題／第二題公告評分指引與樣卷說明）。111年試題疑義複查結果：選擇題均維持原公布答案，無更正答案或送分。題目、圖表與答案依官方公告整理，解析為本頁自寫。本頁為；成績只存這台裝置瀏覽器（jim_cap111_math）。</footer>
+<footer>來源：國中教育會考推動工作委員會 111 年試題公告 <a href="https://cap.rcpet.edu.tw/exam/111/111exam.html" style="color:#2dd4bf">https://cap.rcpet.edu.tw/exam/111/111exam.html</a>（111年數學試題、111年參考答案、數學非選擇題第一題／第二題公告評分指引與樣卷說明）。111年試題疑義複查結果：選擇題均維持原公布答案，無更正答案或送分。題目、圖表與答案依官方公告整理，解析為本頁自寫。本頁為本機預覽，尚未上傳；成績只存這台裝置瀏覽器（jim_cap111_math）。</footer>
 </div>
 <script>
 var LIMIT_MIN=80;
