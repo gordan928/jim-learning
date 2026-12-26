@@ -16,10 +16,38 @@ a.act,button.act{display:inline-flex;align-items:center;justify-content:center;c
 button.act{background:#334155;color:#e2e8f0}
 #toast{display:none;position:sticky;bottom:14px;background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:14px;padding:12px 14px;font-size:14px}
 footer{color:#64748b;font-size:13px;margin-top:20px;line-height:1.8}
-.act.ghost{background:#334155;color:#e2e8f0;margin-top:6px}</style></head><body>
+.act.ghost{background:#334155;color:#e2e8f0;margin-top:6px}
+/* jim-theme-v2 深色藍灰科技風（與模擬專區一致） */
+body{background:linear-gradient(180deg,#0b1220,#0f172a 240px)!important;background-attachment:fixed}
+h1{letter-spacing:.5px}h2{color:#e2e8f0}h3{color:#93c5fd}
+a.home,nav a{color:#60a5fa!important}
+section.subject,section.year,section.panel,.panel{background:linear-gradient(160deg,#16223a,#111c33)!important;border:1px solid #2e3d55!important;border-radius:18px!important;box-shadow:0 6px 18px #0006}
+.card,.entry,.countdown{background:linear-gradient(160deg,#1c2739,#141e2e)!important;border:1px solid #2e3d55!important;border-radius:16px!important;box-shadow:0 6px 18px #0006;transition:transform .15s,border-color .15s}
+.card:hover,.entry:hover{transform:translateY(-2px);border-color:#3b82f6!important}
+.entry.active{border-color:#3b82f6!important;background:linear-gradient(160deg,#1e3a5f,#16283f)!important}
+.countdown b{color:#60a5fa!important}
+button.act,a.act,.act{background:linear-gradient(180deg,#2f6fed,#1d4ed8)!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:0 4px 12px #1d4ed855;min-height:46px}
+button.act:disabled{opacity:.5}
+.act.ghost,button.ghost{background:#334155!important;color:#e2e8f0!important;box-shadow:none}
+.tabs button,.chip,.preset,.bookopt{background:#1c2739!important;border:1px solid #3a4a63!important;color:#e2e8f0!important;border-radius:999px;min-height:44px}
+.tabs button.active,.chip.active,.chip.on,.preset.on,.countbtn.on,.bookopt.on{background:linear-gradient(180deg,#2f6fed,#1d4ed8)!important;color:#fff!important;border-color:#60a5fa!important}
+.q{background:#16202f!important;border:1px solid #2e3d55!important;border-radius:16px!important}
+.group{background:#172554!important;border-left:4px solid #3b82f6!important;border-radius:8px!important}
+.opt{background:#0d1524!important;border:1px solid #3a4a63!important;color:#e2e8f0!important;border-radius:10px!important;min-height:46px}
+.opt.sel{background:#1d4ed8!important;border-color:#60a5fa!important}
+.opt.right{background:#14532d!important;border-color:#4ade80!important}
+.opt.wrong{background:#7f1d1d!important;border-color:#f87171!important}
+.exp{background:#111827!important;border-radius:8px}
+#timerbar,.timerbar{background:#0f172acc!important;border:1px solid #2e3d55!important;backdrop-filter:blur(6px)}
+#timerbar.low,.timerbar.low{background:#7f1d1d!important}
+img.fig{background:#fff;border-radius:8px}
+input,textarea,select{background:#0d1524!important;color:#e2e8f0!important;border:1px solid #475569!important;border-radius:10px}
+.badge,.booktag{background:#334155;color:#e2e8f0;border-radius:6px}
+@media(max-width:640px){.wrap{padding:16px 12px 44px}button.act,a.act{min-height:48px}}
+</style></head><body>
 <div class="wrap">
-<span class="preview"></span>
-<nav><a href="https://jim-learning.netlify.app/">← 回學習首頁</a><a href="cap-review.html">回會考複習</a></nav>
+<span class="preview">預覽版 · 尚未上傳</span>
+<nav><a href="index.html">← 回學習首頁</a><a href="cap-review.html">回會考複習</a></nav>
 <h1>歷屆會考整卷</h1>
 <div class="sub">整卷模式照會考各科正式時間限時作答；還沒教完也可以用依冊練習，只選已教完的冊別（每科頁內可切換，計時依題數比例換算）。正式時間：國文 70 分、英語閱讀 60 分＋聽力 25 分、數學 80 分、社會 70 分、自然 70 分。寫完一鍵對答案，看答對題數、用時與錯題清單。</div>
 
