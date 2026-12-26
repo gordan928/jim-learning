@@ -45,6 +45,7 @@ textarea{width:100%;min-height:120px;border-radius:10px;background:linear-gradie
 </div>
 </div>
 <script src="mock-data.js"></script>
+<script src="mock-img-map.js"></script>
 <script>
 var PAPERS=window.MOCK_PAPERS||[];
 var cur=null,picks={},timerId=null,deadline=0,submitted=false;
@@ -74,8 +75,25 @@ function renderHome(){
  document.getElementById("home").innerHTML=h||"<p class='sub'>尚無試卷資料。</p>";
 }
 function backHome(){clearInterval(timerId);document.getElementById("exam").hidden=true;document.getElementById("home").hidden=false;renderHome();window.scrollTo(0,0);}
+var loadedChunks={};
+function loadImgChunks(paper,cb){
+ var need={};
+ paper.questions.forEach(function(q){if(q.img&&window.MOCK_IMG_CHUNK&&MOCK_IMG_CHUNK[q.img])need[MOCK_IMG_CHUNK[q.img]]=1;});
+ var nums=Object.keys(need).filter(function(n){return !loadedChunks[n];});
+ if(!nums.length){cb();return;}
+ var left=nums.length;
+ nums.forEach(function(n){
+  var sc=document.createElement("script");sc.src="mock-img-"+n+".js";
+  sc.onload=sc.onerror=function(){loadedChunks[n]=1;if(--left===0)cb();};
+  document.head.appendChild(sc);
+ });
+}
 function startExam(id){
- cur=PAPERS.filter(function(p){return p.id===id})[0];picks={};submitted=false;
+ var paper=PAPERS.filter(function(p){return p.id===id})[0];
+ loadImgChunks(paper,function(){renderExam(paper);});
+}
+function renderExam(paper){
+ cur=paper;picks={};submitted=false;
  document.getElementById("home").hidden=true;document.getElementById("exam").hidden=false;
  document.getElementById("examtitle").textContent=cur.title+"・"+cur.questions.length+" 題・"+cur.minutes+" 分鐘";
  document.getElementById("result").innerHTML="";
@@ -87,7 +105,7 @@ function startExam(id){
   if(q.group&&q.group!==lastGroup)qs+="<div class='group'>"+esc(q.group)+"</div>";
   lastGroup=q.group||null;
   qs+="<div class='stem'><b>"+q.n+".</b> "+esc(q.stem)+"</div>";
-  if(q.img)qs+="<img class='fig' src='"+esc(q.img)+"' alt='原卷圖表'>";
+  if(q.img)qs+="<img class='fig' src='"+esc((window.MOCK_IMG&&MOCK_IMG[q.img])||q.img)+"' alt='原卷圖表'>";
   if(q.audio)qs+="<audio controls preload='none' src='"+esc(q.audio)+"'></audio>";
   if(q.type==="choice"){
    qs+="<div class='opts'>";
